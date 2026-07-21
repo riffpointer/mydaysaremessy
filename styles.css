@@ -1,0 +1,406 @@
+:root {
+  /* Seed Color Parameters (Default Base #34BB79) */
+  --seed-h: 151;
+  --seed-s: 56%;
+  --seed-l: 47%;
+
+  /* Calculated Primary Accent (Reserved strictly for Top CTAs & Active View) */
+  --app-primary: hsl(var(--seed-h), var(--seed-s), var(--seed-l));
+  --app-primary-hover: hsl(var(--seed-h), var(--seed-s), calc(var(--seed-l) + 12%));
+  --app-primary-text: #0d1510;
+
+  /* High-Contrast Neutral Slate Dark Surfaces */
+  --app-bg-body: #0f172a;      /* Slate 900 */
+  --app-bg-navbar: #1e293b;    /* Slate 800 */
+  --app-bg-card-lighter: #233044;      /* Slate 800 */
+  --app-bg-card: #1e293b;      /* Slate 800 */
+  --app-bg-item: #0f172a;      /* Slate 900 */
+  --app-bg-input: #0f172a;     /* Slate 900 */
+  
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-text-muted: #94a3b8;   /* High-contrast Slate 400 */
+  --app-text-main: #f8fafc;    /* High-contrast Slate 50 */
+
+  --bs-primary: var(--app-primary);
+}
+
+/* STRICT GLOBAL ZERO BORDER RADIUS OVERRIDE FOR ALL ELEMENTS */
+*, *::before, *::after,
+html, body, div, nav, .card, .modal-content, .btn, .badge, .form-control, .form-select,
+.dropdown-menu, .list-group-item, .table-responsive, table, th, td, tr,
+.progress, .progress-bar, img, .rounded, .rounded-circle, .rounded-3, .rounded-2, .rounded-1,
+.popover, .popover-header, .popover-body, #globalLogoPopup, .stat-hover-card, .btn-full-card-graph,
+.btn-group, .btn-group > .btn, .input-group, .input-group > .btn, .input-group > .form-control {
+  border-radius: 0px !important;
+}
+
+/* POPUP ANIMATION ENGINE: IMMEDIATE SHOW, FADE OUT ON HIDE */
+.modal.fade .modal-dialog {
+  transition: opacity 0.25s ease-out !important;
+  opacity: 0;
+  transform: none !important;
+}
+.modal.show .modal-dialog {
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.popover {
+  transition: opacity 0.25s ease-out !important;
+  opacity: 1;
+}
+.popover.bs-popover-auto, .popover.show, .popover.fade.show {
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+.dropdown-menu {
+  transition: opacity 0.25s ease-out !important;
+}
+.dropdown-menu.show {
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+#globalLogoPopup {
+  transition: opacity 0.25s ease-out !important;
+  opacity: 1;
+  transform: none !important;
+}
+#globalLogoPopup.is-showing {
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* CLICKABLE BRIGHTNESS ENGINE: INSTANT ON PRESS DOWN, FADE OUT ON RELEASE */
+button, a, .btn, .dropdown-item, .badge, [onclick], [data-bs-toggle],
+.logo-hover-target, select, input[type="submit"], input[type="button"],
+input[type="reset"], .stat-hover-card, .list-group-item-action,
+#monthCalendarTbody td, .calendar-popout-cell, .dropdown-toggle {
+  cursor: pointer;
+  transform: none !important;
+  transition: filter 0.25s ease-out !important; /* Smooth fade back on release */
+}
+
+/* DROPDOWN ITEM HOVER COLORS */
+.dropdown-item:hover, .dropdown-item:focus {
+  background-color: var(--app-primary) !important;
+  color: var(--app-primary-text) !important;
+}
+
+/* ACTIVE STATE (CLICK DOWN): INSTANT 60% BRIGHTNESS (NO FADE ON PRESS DOWN) */
+button:active, a:active, .btn:active, .dropdown-item:active, .badge:active, [onclick]:active,
+[data-bs-toggle]:active, .logo-hover-target:active, select:active, input[type="submit"]:active,
+input[type="button"]:active, .stat-hover-card:active, #monthCalendarTbody td:active,
+.btn.active, .show > .btn, .show > .dropdown-toggle, .dropdown-item:active {
+  filter: brightness(0.6) !important;
+  transform: none !important;
+  transition: filter 0s !important; /* INSTANT SHOW ON PRESS DOWN - NO FADE ON CLICK DOWN */
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--app-bg-body) !important;
+  color: var(--app-text-main);
+  min-height: 100vh;
+}
+
+/* Centered Max Width App Container */
+.app-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Brand Typography */
+.brand-font {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--app-primary) !important;
+}
+
+/* LOGO HOVER TARGET */
+.logo-hover-target {
+  cursor: pointer;
+}
+
+/* FIXED BORDERLESS LOGO HOVER POPUP */
+#globalLogoPopup {
+  z-index: 2050 !important;
+  min-width: 150px;
+  pointer-events: none;
+  border: none !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
+  background-color: #1e293b !important;
+  transform: none !important;
+}
+
+/* FLAT CALENDAR GRID VIEW (HEIGHT OF CALENDAR = HEIGHT OF WINDOW) */
+#calendarViewContainer {
+  min-height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+}
+#calendarViewContainer .table-responsive {
+  overflow: visible !important;
+  border: 1px solid #374151 !important;
+  background-color: #111827 !important;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+#calendarViewContainer table {
+  border-collapse: collapse !important;
+  background-color: #111827 !important;
+  height: 100%;
+  flex-grow: 1;
+}
+#calendarViewContainer tbody {
+  height: 100%;
+}
+#calendarViewContainer tbody tr {
+  height: 20%; /* 5 weeks fill 100% table height equally */
+}
+#calendarViewContainer th, #calendarViewContainer td {
+  border: 1px solid #374151 !important;
+}
+
+/* CUSTOM HIGH-CONTRAST DARK SLATE CALENDAR POPOVER STYLING */
+.popover {
+  --bs-popover-bg: #1e293b !important;
+  --bs-popover-header-bg: #0f172a !important;
+  --bs-popover-header-color: #f8fafc !important;
+  --bs-popover-border-color: rgba(255, 255, 255, 0.15) !important;
+  --bs-popover-body-color: #f8fafc !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85) !important;
+  z-index: 1080 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+.popover-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  font-weight: 700 !important;
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+.popover-body {
+  padding: 10px !important;
+  background-color: #1e293b !important;
+}
+
+/* Neutral Slate Card & Panel Surfaces */
+.navbar {
+  background-color: var(--app-bg-navbar) !important;
+  border-bottom: 1px solid var(--app-border) !important;
+}
+
+.card {
+  background-color: var(--app-bg-card) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+.modal-content {
+  background-color: var(--app-bg-card) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+.list-group-item.bg-dark {
+  background-color: var(--app-bg-item) !important;
+  border-color: var(--app-border) !important;
+}
+
+.dropdown-menu-dark {
+  background-color: var(--app-bg-card) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+/* Table Container with Seed Border */
+.table-responsive {
+  overflow: visible;
+  border: 1px solid var(--app-border);
+}
+
+.table-dark {
+  --bs-table-bg: var(--app-bg-card);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-border-color: var(--app-border);
+}
+
+/* Big Drop Shadows */
+.dropdown-menu, .modal-content {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 8px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--app-border) !important;
+}
+
+/* Stat Card Full Card-Span Hover Overlay */
+.stat-hover-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.stat-graph-hover-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+  backdrop-filter: blur(4px) brightness(80%);
+  background-color: rgba(15, 23, 42, 0.4) !important;
+}
+.stat-hover-card:hover .stat-graph-hover-overlay {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none !important; /* Immediate show */
+}
+.btn-full-card-graph {
+  background: transparent !important;
+  color: var(--app-primary) !important;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.btn-full-card-graph:active {
+  border: none;
+}
+
+/* High Contrast Neutral Text */
+.btn:hover {
+  color: var(--app-primary-text);
+  background-color: var(--app-primary-hover);
+}
+
+.btn:focus {
+  color: var(--app-primary-text);
+  background-color: var(--app-primary-hover);
+}
+
+.btn:active {
+  color: var(--app-primary-text);
+  background-color: var(--app-primary-hover);
+}
+
+.btn-full-card-graph {
+  color: var(--app-primary) !important;
+  background-color: transparent !important;
+}
+
+.text-muted {
+  color: var(--app-text-muted) !important;
+}
+.bg-dark {
+  background-color: var(--app-bg-item) !important;
+  border: 1px solid var(--app-border) !important;
+}
+.border-secondary {
+  border-color: var(--app-border) !important;
+}
+.bg-body-secondary {
+  background-color: var(--app-bg-card-lighter) !important;
+  border: 1px solid var(--app-border) !important;
+}
+/* Platform & Secondary Neutral Badges */
+.bg-secondary, .badge.bg-secondary {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Neutral Buttons */
+.btn-secondary {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+/* Inputs & Form Controls */
+.form-control, .form-select {
+  background-color: var(--app-bg-input) !important;
+  border-color: #334155 !important;
+  color: #ffffff !important;
+}
+.form-control:focus, .form-select:focus {
+  background-color: #1e293b !important;
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 0.25rem hsla(var(--seed-h), var(--seed-s), 47%, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* Primary Action Buttons & TODAY Indicator */
+.btn-primary, .bg-primary, .badge.bg-primary {
+  background-color: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  color: var(--app-primary-text) !important;
+}
+
+.btn-outline-primary {
+  color: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+}
+
+.text-primary, a.text-primary, .dropdown-toggle.text-primary {
+  color: var(--app-primary) !important;
+}
+.text-primary:hover, a.text-primary:hover, .dropdown-toggle.text-primary:hover {
+  color: var(--app-primary-hover) !important;
+}
+.border-primary {
+  border-color: var(--app-primary) !important;
+}
+
+/* Platform Color Badges */
+.badge-youtube { background-color: #ef4444 !important; color: #ffffff !important; }
+.badge-twitch { background-color: #a855f7 !important; color: #ffffff !important; }
+.badge-tiktok { background-color: #06b6d4 !important; color: #ffffff !important; }
+.badge-instagram { background-color: #ec4899 !important; color: #ffffff !important; }
+.badge-podcast { background-color: #10b981 !important; color: #ffffff !important; }
+.badge-gaming { background-color: #6366f1 !important; color: #ffffff !important; }
+
+/* Unclipped Dropdown Popups */
+.card, .card-body, .list-group-item {
+  overflow: visible !important;
+}
+.dropdown-menu {
+  z-index: 1050 !important;
+}
+
+.channel-count-badge {
+  width: 24px;
+  height:24px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  font-size: 1rem;
+}
+
+/* PRINT STYLES: HIDE POPUP BUTTON AND TITLE IN PRINT VIEW */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+  nav, .navbar, .row.g-3.mb-4, #globalLogoPopup, .modal, #btnPopoutCalendar, .print-hide, .card.mb-4, .d-flex.justify-content-between.align-items-center.mb-2 {
+    display: none !important;
+  }
+  #calendarViewContainer {
+    min-height: 100vh !important;
+    display: block !important;
+  }
+  #calendarViewContainer .table-responsive {
+    border: 1px solid #000000 !important;
+    background-color: #ffffff !important;
+  }
+  #monthCalendarTable {
+    --bs-table-bg: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -142,7 +142,7 @@ export function renderTopChannelsSummary() {
         ${iconHtml}
         <span class="text-truncate fw-semibold">${escapeHtml(ch.name)}</span>
       </div>
-      <span class="badge bg-secondary text-nowrap">${ch.count}</span>
+      <span class="badge bg-secondary text-nowrap channel-count-badge">${ch.count}</span>
     `;
     container.appendChild(item);
   });
