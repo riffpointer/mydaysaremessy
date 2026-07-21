@@ -49,7 +49,7 @@ export function renderWeekListView() {
     dayCol.className = 'col-12 mb-4';
 
     let dayHeaderHtml = `
-      <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom border-secondary border-opacity-25">
+      <div class="d-flex align-items-center justify-content-between pe-0 ps-0 me-0 ms-0 pb-2 mb-2 border-bottom border-secondary border-opacity-25">
         <div class="d-flex align-items-center gap-2">
           <h6 class="fw-bold text-light mb-0 fs-6">${formatDayHeader(dayDate)}</h6>
           ${isToday ? '<span class="badge bg-primary fw-bold border border-white border-opacity-50 shadow-sm">TODAY</span>' : ''}
@@ -81,8 +81,8 @@ export function renderWeekListView() {
         const statusBadgeClass = getStatusBadgeClass(video.status);
         const pIconClass = getPlatformIconClass(channel.platform);
         const iconHtml = channel.iconUrl 
-          ? `<img src="${channel.iconUrl}" class="me-1 logo-hover-target" width="18" height="18" alt="Icon" data-logo-name="${escapeHtml(channel.name)}" data-logo-platform="${channel.platform}" data-logo-url="${channel.iconUrl}">` 
-          : `<i class="bi ${pIconClass} me-1 logo-hover-target" data-logo-name="${escapeHtml(channel.name)}" data-logo-platform="${channel.platform}" data-logo-icon="${pIconClass}"></i>`;
+          ? `<img src="${channel.iconUrl}" class="me-1 logo-hover-target channel-logo-fixed-width" width="64" height="64" alt="${escapeHtml(channel.name)}" data-logo-name="${escapeHtml(channel.name)}" data-logo-platform="${channel.platform}" data-logo-url="${channel.iconUrl}">` 
+          : `<i class="bi ${pIconClass} me-1 logo-hover-target channel-logo-fixed-width" data-logo-name="${escapeHtml(channel.name)}" data-logo-platform="${channel.platform}" data-logo-icon="${pIconClass}"></i>`;
 
         const badgeClass = getChannelBadgeClass(channel.color);
 
@@ -98,7 +98,7 @@ export function renderWeekListView() {
             <div class="row align-items-center g-2">
               
               <!-- Col 1: Time Popup (col-md-2) -->
-              <div class="col-6 col-md-2">
+              <div class="col-6">
                 <div class="dropdown d-inline-block">
                   <span class="badge bg-dark border border-secondary text-light dropdown-toggle py-1" data-bs-toggle="dropdown" data-bs-auto-close="outside" style="cursor:pointer;" title="Click to quick edit release time">
                     <i class="bi bi-clock me-1 text-muted"></i>${format12HourTime(video.time)}
@@ -122,14 +122,16 @@ export function renderWeekListView() {
 
               <!-- Col 2: Channel Badge with Fixed Logo Popup (col-md-2) -->
               <div class="col-6 col-md-2">
-                <span class="badge ${badgeClass} text-truncate d-inline-flex align-items-center gap-1 w-100 py-1" title="${channel.name}">
-                  ${iconHtml}${channel.name}
-                </span>
               </div>
 
               <!-- Col 3: Title with Text Wrapping & Notes Dropdown Popup (col-md-5) -->
               <div class="col-12 col-md-5">
+              <div class="d-flex align-items-center gap-1">
+                ${iconHtml}
+                <div class="d-flex flex-column flex-grow-1">
                 <div class="fw-semibold text-wrap me-1 text-light" style="word-break: break-word; white-space: normal;">
+                  <small class="text-muted">${channel.name}</small>
+                  <br>
                   ${escapeHtml(video.title)}
                   ${video.url ? `<a href="${escapeHtml(video.url)}" target="_blank" class="ms-1 text-info"><i class="bi bi-box-arrow-up-right"></i></a>` : ''}
                 </div>
@@ -146,14 +148,15 @@ export function renderWeekListView() {
                       <button class="btn btn-primary btn-sm fw-bold" onclick="saveQuickNotes('${video.id}')">Save Notes</button>
                     </div>
                   </div>
+                  </div>
+                  </div>
                 </div>
-
               </div>
 
               <!-- Col 4: Status Popup (col-md-2) -->
-              <div class="col-6 col-md-2 text-md-center">
+              <div class="col-6 col-md text-md-end">
                 <div class="dropdown d-inline-block w-100">
-                  <button class="btn btn-sm ${statusBadgeClass} dropdown-toggle border-0 w-100 fw-bold" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Click to change status">
+                  <button class="btn btn-sm ${statusBadgeClass} dropdown-toggle border-0 fw-bold video-status-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Click to change status">
                     ${video.status}
                   </button>
                   <ul class="dropdown-menu dropdown-menu-dark shadow" style="z-index: 1050;">

@@ -11,7 +11,7 @@
 
   /* High-Contrast Neutral Slate Dark Surfaces */
   --app-bg-body: #0f172a;      /* Slate 900 */
-  --app-bg-navbar: #1e293b;    /* Slate 800 */
+  --app-bg-navbar: #0f172a;    /* Slate 800 */
   --app-bg-card-lighter: #233044;      /* Slate 800 */
   --app-bg-card: #1e293b;      /* Slate 800 */
   --app-bg-item: #0f172a;      /* Slate 900 */
@@ -206,7 +206,7 @@ body {
 }
 
 .list-group-item.bg-dark {
-  background-color: var(--app-bg-item) !important;
+  background-color: var(--app-bg-navbar) !important;
   border-color: var(--app-border) !important;
 }
 
@@ -267,19 +267,19 @@ body {
 }
 
 /* High Contrast Neutral Text */
-.btn:hover {
-  color: var(--app-primary-text);
-  background-color: var(--app-primary-hover);
+.btn-outline-primary:hover {
+  color: var(--app-primary-text) !important;
+  background-color: var(--app-primary-hover) !important;
 }
 
-.btn:focus {
-  color: var(--app-primary-text);
-  background-color: var(--app-primary-hover);
+.btn-outline-primary:focus {
+  color: var(--app-primary-text) !important;
+  background-color: var(--app-primary-hover) !important;
 }
 
-.btn:active {
-  color: var(--app-primary-text);
-  background-color: var(--app-primary-hover);
+.btn-outline-primary:active {
+  color: var(--app-primary-text) !important;
+  background-color: var(--app-primary-hover) !important;
 }
 
 .btn-full-card-graph {
@@ -379,6 +379,29 @@ body {
   align-items: center;
   display: flex;
   font-size: 1rem;
+}
+
+.channel-logo-fixed-width {
+  width: 64px;
+  height: 64px;
+  min-width: 32px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  font-size: 32px;
+  border-radius: 64px !important;
+  border: 1px solid var(--app-border) !important;
+}
+.video-status-button {
+  width: 10em;
+}
+.week-list-container {
+  border: 1px solid var(--app-border) !important;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-left: 0px;
+  margin-right: 0px;
 }
 
 /* PRINT STYLES: HIDE POPUP BUTTON AND TITLE IN PRINT VIEW */
